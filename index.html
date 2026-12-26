@@ -5,14 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WeatherHub</title>
     <link rel="stylesheet" href="./css/style.css">
-    <script src="./js/main.js"></script>
+    <script type="module" src="./js/main.js"></script>
 </head>
 <body>
-    <header>
-        <h1>WeatherHub - актуальный прогноз погоды</h1>
+<header>
+        <h1>WeatherHub</h1>
+
+        <div class="controls">
+            <button id="refresh-button" type="button">Обновить</button>
+        </div>
     </header>
 
-    <main></main>
+    <main>
+        <section class="carousel">
+            <button id="prev-button" type="button">
+                &#10094;
+            </button>
+
+            <div class="carousel-window">
+                <div class="carousel-track">
+                    <article class="city-card"></article>
+                    <article class="city-card"></article>
+                    <article class="city-card"></article>
+                </div>
+            </div>
+
+            <button id="next-button" type="button">
+                &#10095;
+            </button>
+        </section>
+
+        <div class="carousel-indicators">
+            <button class="indicator active" type="button"></button>
+            <button class="indicator" type="button"></button>
+            <button class="indicator" type="button"></button>
+        </div>
+    </main>
 
     <footer></footer>
 </body>
