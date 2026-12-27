@@ -390,3 +390,53 @@ if (savedState === null) {
     });
     switchCity(currentIndex);
 }
+
+// свайпы
+let startX = null;
+let startY = null;
+
+carouselWindow.addEventListener('touchstart', (event) => {
+    if (event.touches.length != 1) {
+        startX = null;
+        startY = null;
+        return;
+    }
+
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+});
+
+carouselWindow.addEventListener('touchend', (event) => {
+    if (startX == null || startY == null) {
+        return;
+    }
+
+    const endX = event.changedTouches[0].clientX;
+    const endY = event.changedTouches[0].clientY;
+
+    const deltaX = endX - startX;
+    const deltaY = endY - startY;
+
+    startX = null;
+    startY = null;
+
+    // короткие и вертикальные движения
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+        return;
+    }
+
+    // свайп влево
+    if (deltaX < 0 && currentIndex < cityCards.length - 1) {
+        switchCity(currentIndex + 1);
+    }
+
+    // свайп вправо
+    if (deltaX > 0 && currentIndex > 0) {
+        switchCity(currentIndex - 1);
+    }
+});
+
+carouselWindow.addEventListener('touchcancel', () => {
+    startX = null;
+    startY = null;
+});
