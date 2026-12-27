@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <title>WeatherHub</title>
+  <rect width="200" height="200" fill="#1967D2"/>
+  <path fill="#fff" d="M29 72H43L51 113L60 72H74L83 113L91 72H105L92 128H75L67 87L59 128H42Z M113 72H128V93H156V72H171V128H156V105H128V128H113Z"/>
+</svg>
