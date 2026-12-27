@@ -32,3 +32,9 @@ HTML, CSS, JavaScript, Canvas API, Geolocation API, Fetch API, localStorage
 
 [Деплой](https://yaroslav1810.github.io/Web_4_Weather/)
 
+## Видео
+
+
+
+https://github.com/user-attachments/assets/4311a2d3-bae4-4981-87f4-132f519afc48
+
