@@ -1,4 +1,5 @@
 import { searchCities, getWeather } from './api.js';
+import { setWeatherEffect } from './weatherEffects.js';
 
 // кнопки управления
 const refreshButton = document.getElementById('refresh-button');
@@ -19,6 +20,7 @@ const indicators = document.querySelectorAll('.indicator');
 let currentIndex = 0;
 
 let cities = [null, null, null];
+let weatherData = [null, null, null];
 
 const savedState = localStorage.getItem('state');
 
@@ -177,8 +179,20 @@ async function loadWeather(index) {
     try {
         const weather = await getWeather(city.latitude, city.longitude);
 
+        weatherData[index] = weather;
+
         renderWeatherCard(card, city, weather, index);
+
+        if (index === currentIndex) {
+            setWeatherEffect(weather.current.weather_code, weather.current.is_day);
+        }
     } catch (error) {
+        weatherData[index] = null;
+
+        if (index === currentIndex) {
+            setWeatherEffect(null, null);
+        }
+
         message.textContent = 'Ошибка загрузки погоды';
         message.classList.add('error');
         console.error(error);
@@ -215,6 +229,12 @@ function renderWeatherCard(card, city, weather, index) {
 
     deleteButton.addEventListener('click', () => {
         cities[index] = null;
+        weatherData[index] = null;
+
+        if (index == currentIndex) {
+            setWeatherEffect(null, null);
+        }
+
         saveState();
         renderEmptyCard(card, index);
     });
@@ -358,6 +378,14 @@ function switchCity(index) {
     indicators.forEach((indicator, i) => {
         indicator.classList.toggle('active', i === index); // если условие верно, добавит, иначе удалит
     });
+
+    let weather = weatherData[index];
+
+    if (weather) {
+        setWeatherEffect(weather.current.weather_code, weather.current.is_day);
+    } else {
+        setWeatherEffect(null, null);
+    }
 
     saveState();
 }
