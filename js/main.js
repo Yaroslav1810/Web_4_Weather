@@ -335,10 +335,32 @@ function saveState() {
 function switchCity(index) {
     currentIndex = index;
 
-    saveState();
+    carouselTrack.style.transform = `translateX(${-100 * index}%)`;
 
-    // позже переключение карточек
+    indicators.forEach((indicator, i) => {
+        indicator.classList.toggle('active', i === index); // если условие верно, добавит, иначе удалит
+    });
+
+    saveState();
 }
+
+prevButton.addEventListener('click', () => {
+    if (currentIndex > 0) {
+        switchCity(currentIndex - 1);
+    }
+});
+
+nextButton.addEventListener('click', () => {
+    if (currentIndex < cityCards.length - 1) {
+        switchCity(currentIndex + 1);
+    }
+});
+
+indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => {
+        switchCity(index);
+    });
+});
 
 if (savedState === null) {
     getUserLocation();
@@ -348,4 +370,5 @@ if (savedState === null) {
             loadWeather(index);
         }
     });
+    switchCity(currentIndex);
 }
