@@ -18,7 +18,16 @@ const indicators = document.querySelectorAll('.indicator');
 
 let currentIndex = 0;
 
-const cities = [null, null, null];
+let cities = [null, null, null];
+
+const savedState = localStorage.getItem('state');
+
+if (savedState !== null) {
+    const state = JSON.parse(savedState);
+
+    cities = state.cities;
+    currentIndex = state.currentIndex;
+}
 
 // соответствия кода по апи и иконки
 const weatherIcons = {
@@ -144,6 +153,7 @@ function selectCity(city, index) {
         longitude: city.longitude
     };
 
+    saveState();
     loadWeather(index);
 }
 
@@ -161,7 +171,7 @@ async function loadWeather(index) {
     try {
         const weather = await getWeather(city.latitude, city.longitude);
 
-        renderWeatherCard(card, city, weather);
+        renderWeatherCard(card, city, weather, index);
     } catch (error) {
         card.textContent = 'Ошибка загрузки погоды';
         console.error(error);
@@ -176,29 +186,40 @@ refreshButton.addEventListener('click', () => {
     });
 });
 
-function renderWeatherCard(card, city, weather) {
+function renderWeatherCard(card, city, weather, index) {
     card.replaceChildren();
 
-    const daily = weather.daily;
-    const current = weather.current;
+    let daily = weather.daily;
+    let current = weather.current;
 
-    const title = document.createElement('h2');
+    let title = document.createElement('h2');
     title.className = 'city-title';
     title.textContent = city.name;
+
+    let deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.className = 'delete-city-button';
+    deleteButton.textContent = '✕';
+
+    deleteButton.addEventListener('click', () => {
+        cities[index] = null;
+        saveState();
+        renderEmptyCard(card, index);
+    });
 
     // недельный прогноз
     const forecast = document.createElement('div');
     forecast.className = 'weekly-forecast';
 
     for (let i = 0; i < daily.time.length; i++) {
-        const day = document.createElement('div');
+        let day = document.createElement('div');
         day.className = 'forecast-day';
 
         // дата и день недели
-        const date = document.createElement('h3');
-        const dayDate = new Date(daily.time[i] + 'T00:00:00'); // подготовка для форматирования
+        let date = document.createElement('h3');
+        let dayDate = new Date(daily.time[i] + 'T00:00:00'); // подготовка для форматирования
 
-        const formattedDate = dayDate.toLocaleDateString('ru-RU', {
+        let formattedDate = dayDate.toLocaleDateString('ru-RU', {
             weekday: 'short',
             day: 'numeric',
             month: 'short'
@@ -212,7 +233,7 @@ function renderWeatherCard(card, city, weather) {
         }
 
         // иконка погоды
-        const icon = document.createElement('div');
+        let icon = document.createElement('div');
         icon.className = 'weather-icon';
         icon.textContent = weatherIcons[daily.weather_code[i]];
 
@@ -270,5 +291,61 @@ function renderWeatherCard(card, city, weather) {
         currentWeather.append(detail);
     }
 
-    card.append(title, forecast, currentWeather);
+    card.append(title, deleteButton, forecast, currentWeather);
+}
+
+// запрос автолокации
+function getUserLocation() {
+    const card = cityCards[0];
+
+    card.textContent = 'Определяется местоположение...';
+
+    // если навигатор недоступен то сразу форму
+    if (!navigator.geolocation) {
+        renderSearchForm(card, 0);
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition((position) => {
+        const city = {
+            id: null,
+            name: 'Моё местоположение',
+            country: null,
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude
+        };
+
+        selectCity(city, 0);
+    }, (error) => {
+        renderSearchForm(card, 0);
+    });
+}
+
+// сохранение состояния
+function saveState() {
+    const state = {
+        cities,
+        currentIndex
+    };
+
+    localStorage.setItem('state', JSON.stringify(state));
+}
+
+// переключение города на карусели
+function switchCity(index) {
+    currentIndex = index;
+
+    saveState();
+
+    // позже переключение карточек
+}
+
+if (savedState === null) {
+    getUserLocation();
+} else {
+    cities.forEach((city, index) => {
+        if (city) {
+            loadWeather(index);
+        }
+    });
 }
