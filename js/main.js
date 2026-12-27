@@ -166,14 +166,21 @@ async function loadWeather(index) {
         return;
     }
 
-    card.textContent = 'Загрузка...';
+    card.replaceChildren();
+
+    const message = document.createElement('p');
+    message.className = 'status-message';
+    message.textContent = 'Загрузка...';
+
+    card.append(message);
 
     try {
         const weather = await getWeather(city.latitude, city.longitude);
 
         renderWeatherCard(card, city, weather, index);
     } catch (error) {
-        card.textContent = 'Ошибка загрузки погоды';
+        message.textContent = 'Ошибка загрузки погоды';
+        message.classList.add('error');
         console.error(error);
     }
 }
@@ -201,6 +208,11 @@ function renderWeatherCard(card, city, weather, index) {
     deleteButton.className = 'delete-city-button';
     deleteButton.textContent = '✕';
 
+    let cityHeader = document.createElement('div');
+    cityHeader.className = 'city-header';
+
+    cityHeader.append(title, deleteButton);
+
     deleteButton.addEventListener('click', () => {
         cities[index] = null;
         saveState();
@@ -208,7 +220,7 @@ function renderWeatherCard(card, city, weather, index) {
     });
 
     // недельный прогноз
-    const forecast = document.createElement('div');
+    let forecast = document.createElement('div');
     forecast.className = 'weekly-forecast';
 
     for (let i = 0; i < daily.time.length; i++) {
@@ -291,14 +303,20 @@ function renderWeatherCard(card, city, weather, index) {
         currentWeather.append(detail);
     }
 
-    card.append(title, deleteButton, forecast, currentWeather);
+    card.append(cityHeader, forecast, currentWeather);
 }
 
 // запрос автолокации
 function getUserLocation() {
     const card = cityCards[0];
 
-    card.textContent = 'Определяется местоположение...';
+    card.replaceChildren();
+
+    const message = document.createElement('p');
+    message.className = 'status-message';
+    message.textContent = 'Определяется местоположение...';
+
+    card.append(message);
 
     // если навигатор недоступен то сразу форму
     if (!navigator.geolocation) {

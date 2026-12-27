@@ -1,5 +1,120 @@
+:root {
+    /* фон страницы */
+    --sky: #0e2d59;
+    --horizon: #497db3;
+
+    /* карточки */
+    --panel: #0920419c;
+    --panel-active: #163b669c;
+    --edge: #dcf2ff45;
+    --edge-active: #dcf2ff70;
+    --line: #dcf2ff2e;
+
+    --blur: 15px;
+
+    /* текст */
+    --text-primary: #ffffff;
+    --text-secondary: #d3e6fb;
+
+    /* скругление */
+    --radius: 22px;
+}
+
+/* уберем стандартные отступы */
+* {
+    box-sizing: border-box;
+}
+
+h1, h2, h3, p, ul {
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    color: var(--text-primary);
+    font-family: 'Segoe UI', sans-serif;
+
+    background: linear-gradient(
+        var(--sky) 20%,
+        var(--horizon)
+    );
+}
+
+header,
+.carousel,
+.city-header,
+.weekly-forecast,
+.current-weather,
+.carousel-indicators {
+    display: flex;
+    flex-direction: row;
+}
+
+main,
+.city-card,
+.forecast-day,
+.weather-detail {
+    display: flex;
+    flex-direction: column;
+}
+
+/* общие стили кнопок и инпута */
+button,
+input {
+    background-color: var(--panel);
+    color: var(--text-primary);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    backdrop-filter: blur(var(--blur));
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 12px 20px;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #ffffff30;
+    transform: scale(1.01);
+}
+
+header {
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 60px;
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 800;
+}
+
+main {
+    justify-content: center;
+    flex: 1;
+    padding: 0 40px;
+    gap: 20px;
+}
+
+/* карусель */
+.carousel {
+    align-items: center;
+    gap: 25px;
+}
+
 .carousel-window {
-    width: 500px;
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
 }
 
@@ -8,6 +123,158 @@
     transition: transform 0.5s ease;
 }
 
+#prev-button,
+#next-button {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+/* карточка города */
 .city-card {
     flex: 0 0 100%;
+    min-width: 0;
+    gap: 20px;
+    padding: 10px;
+}
+
+.city-header {
+    position: relative;
+    align-items: center;
+    justify-content: center;
+}
+
+.city-title {
+    font-size: 42px;
+    font-weight: 500;
+}
+
+.delete-city-button {
+    position: absolute;
+    right: 0;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+/* эффект стекла */
+.forecast-day,
+.current-weather {
+    border: 1px solid var(--edge);
+    background-color: var(--panel);
+    backdrop-filter: blur(var(--blur));
+    border-radius: var(--radius);
+}
+
+/* выделение сегодняшнего дня */
+.forecast-day.today,
+.current-weather {
+    background-color: var(--panel-active);
+    border-color: var(--edge-active);
+}
+
+/* недельный прогноз */
+.weekly-forecast {
+    gap: 15px;
+}
+
+.forecast-day {
+    flex: 1;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 10px;
+}
+
+.forecast-day.today {
+    flex: 2.5;
+}
+
+.forecast-day h3 {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.weather-icon {
+    font-size: 64px;
+}
+
+.forecast-row {
+    width: 100%;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+}
+
+/* расширенная информация*/
+.current-weather {
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 20px;
+}
+
+.weather-detail {
+    align-items: center;
+    gap: 8px;
+}
+
+.detail-title {
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.detail-value {
+    font-size: 32px;
+    font-weight: 500;
+}
+
+/* индикаторы */
+.carousel-indicators {
+    justify-content: center;
+    gap: 12px;
+}
+
+.indicator {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #ffffff50;
+    border: none;
+}
+
+.indicator.active {
+    background-color: white;
+}
+
+.indicator:hover {
+    background-color: #ffffffaa;
+    transform: scale(1.2);
+}
+
+.city-search {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.city-search input {
+    width: 100%;
+    max-width: 650px;
+    padding: 20px 30px;
+    font-size: 24px;
+    text-align: center;
+}
+
+.status-message {
+    font-size: 32px;
+    font-weight: 500;
+    text-align: center;
 }
